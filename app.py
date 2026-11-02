@@ -154,6 +154,9 @@ with st.sidebar:
 3. **Embed** chunks locally with `{settings.embed_model}`.
 4. **Retrieve** the {settings.top_k} closest chunks for your question.
 5. **Answer** with Groq (`{settings.chat_model}`), citing `[n]` sources.
+
+Your PDFs stay on this machine. Only the retrieved passages for a question are
+sent to Groq — never the whole document.
             """
         )
         if st.button("Clear chat", use_container_width=True):

@@ -3,7 +3,9 @@
 A local-first PDF question-answering app. Upload PDFs, ask questions in any
 language, and get answers that cite the exact document and page.
 
-- **Retrieval runs locally** — PDFs never leave your machine.
+- **Retrieval runs locally** — documents are parsed, chunked, and embedded on
+  your machine. Only the few passages retrieved for a question are sent to
+  Groq (never the whole PDF).
 - **Generation uses Groq's free API** — fast, no GPU required.
 - **Every answer is grounded** — the model may only use retrieved passages,
   and it cites them as `[1]`, `[2]`, ...
