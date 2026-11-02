@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     groq_base_url: str = "https://api.groq.com/openai/v1"
     chat_model: str = "openai/gpt-oss-120b"
     fallback_chat_model: str = "llama-3.1-8b-instant"
+    answer_language: str = "English"
     temperature: float = 0.2
     max_tokens: int = 1024
     max_history_turns: int = 2

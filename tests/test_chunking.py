@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 
+from prompts import build_system_prompt
 from rag_util import (
     PageText,
     RetrievedChunk,
@@ -103,3 +104,17 @@ def test_build_messages_trims_history_and_adds_question() -> None:
     assert messages[-1]["content"].startswith("Context passages:")
     assert "current?" in messages[-1]["content"]
     assert all(message["role"] != "system" for message in messages[1:])
+
+
+def test_system_prompt_forces_configured_answer_language() -> None:
+    prompt = build_system_prompt("English")
+
+    assert "Always answer in English" in prompt
+    assert "{answer_language}" not in prompt
+    assert "explicitly asks" in prompt
+
+
+def test_build_messages_includes_english_instruction() -> None:
+    messages = build_messages("question", "[1] a.pdf\ncontext")
+
+    assert "Always answer in English" in messages[0]["content"]

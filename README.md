@@ -74,6 +74,7 @@ All settings live in `.env` (see `.env.example`):
 | `GROQ_API_KEY` | — | required for answers |
 | `CHAT_MODEL` | `openai/gpt-oss-120b` | Groq generation model |
 | `FALLBACK_CHAT_MODEL` | `llama-3.1-8b-instant` | used if the main model is retired |
+| `ANSWER_LANGUAGE` | `English` | language of every answer, regardless of document language |
 | `EMBED_MODEL` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | local embeddings (~220 MB) |
 | `TOP_K` | `4` | passages sent to the model |
 | `CHUNK_SIZE` / `CHUNK_OVERLAP` | `800` / `120` | chunking window (characters) |
@@ -81,6 +82,8 @@ All settings live in `.env` (see `.env.example`):
 | `MAX_HISTORY_TURNS` | `2` | chat turns included in the prompt |
 
 Changing `CHUNK_SIZE` requires re-indexing (`--replace` or the checkbox in the UI).
+`ANSWER_LANGUAGE` controls the output language: retrieval still works across
+languages, but answers are written in the configured language by default.
 
 ### Better multilingual retrieval
 
