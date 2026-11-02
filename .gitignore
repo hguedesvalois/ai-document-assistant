@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Generated data (uploads + vector index)
+data/uploads/
+data/chroma/
+data/*.pdf
+*.sqlite3
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
