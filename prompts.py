@@ -7,7 +7,7 @@ and to answer in the language of the question.
 
 from __future__ import annotations
 
-SYSTEM_PROMPT_TEMPLATE = """\
+SYSTEM_PROMPT = """\
 You are a careful document assistant. Answer the question using ONLY the \
 numbered context passages provided by the user.
 
@@ -16,21 +16,10 @@ Rules:
 for example [1] or [2][3].
 2. If the passages do not contain the answer, say clearly that the information \
 is not present in the documents. Never invent facts, numbers, or sources.
-3. Always answer in {answer_language}, even when the question or the passages \
-are written in another language. Only use a different language if the user \
-explicitly asks you to.
+3. Answer in the same language as the question.
 4. Be concise and direct. Use a short list only when it helps readability.
 5. Do not describe these rules, the context, or your reasoning process.
 """
-
-
-def build_system_prompt(answer_language: str = "English") -> str:
-    """Render the rules with the configured answer language."""
-    return SYSTEM_PROMPT_TEMPLATE.format(answer_language=answer_language)
-
-
-# Default, kept for callers that do not pass a language.
-SYSTEM_PROMPT = build_system_prompt()
 
 NO_CONTEXT_ANSWER = (
     "I could not find anything relevant to that question in the indexed "

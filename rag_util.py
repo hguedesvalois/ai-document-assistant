@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from config import Settings, get_settings
-from prompts import NO_CONTEXT_ANSWER, build_system_prompt, build_user_prompt
+from prompts import NO_CONTEXT_ANSWER, SYSTEM_PROMPT, build_user_prompt
 
 # ---------------------------------------------------------------------------
 # Errors
@@ -502,9 +502,7 @@ def build_messages(
 ) -> list[dict[str, str]]:
     """System rules + a little chat history + context/question."""
     cfg = config or get_settings()
-    messages: list[dict[str, str]] = [
-        {"role": "system", "content": build_system_prompt(cfg.answer_language)}
-    ]
+    messages: list[dict[str, str]] = [{"role": "system", "content": SYSTEM_PROMPT}]
 
     recent = list(history or [])[-cfg.max_history_turns * 2 :]
     for message in recent:
