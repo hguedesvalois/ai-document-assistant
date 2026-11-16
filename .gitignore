@@ -2,7 +2,7 @@
 .env
 
 # Python
-.venv/
+.ai-doc/
 __pycache__/
 *.py[cod]
 .pytest_cache/

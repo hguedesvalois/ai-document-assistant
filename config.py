@@ -30,8 +30,8 @@ class Settings(BaseSettings):
     # --- Retrieval ---
     embed_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     top_k: int = 4
-    chunk_size: int = 800
-    chunk_overlap: int = 120
+    chunk_size: int = 1000
+    chunk_overlap: int = 200
     min_chunk_chars: int = 40
 
     # --- Storage ---
